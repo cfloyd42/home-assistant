@@ -1,0 +1,1388 @@
+- id: '1717272833233'
+  alias: Bedroom Window Opened  Lights on
+  description: ''
+  triggers:
+  - type: opened
+    device_id: 0b8d3a4c6b6eb12d22ea37da009f7b10
+    entity_id: 9acb5ef6c1a46a6731c91aa5137b7f2d
+    domain: binary_sensor
+    trigger: device
+  conditions: []
+  actions:
+  - type: turn_on
+    device_id: 021ae542ee3df445ca1b275f2477fbbc
+    entity_id: 65bcf53e011d26f9d7ab0774d9f03b9c
+    domain: light
+  - type: turn_on
+    device_id: 27219190e88625a550393dc4be114605
+    entity_id: 9be758d49363ca50ab561d69e282ee85
+    domain: light
+  mode: single
+- id: '1717354974264'
+  alias: Dusk Lights
+  description: ''
+  triggers:
+  - event: sunset
+    offset: 0
+    trigger: sun
+  conditions: []
+  actions:
+  - action: scene.turn_on
+    metadata: {}
+    target:
+      entity_id: scene.new_scene
+  - sequence:
+    - metadata: {}
+      data:
+        brightness_pct: 50
+        transition: 30
+        kelvin: 6500
+      target:
+        label_id: outdoor_lighting
+        entity_id:
+        - light.front_porch_lights
+        - light.patio_lights
+        - light.side_door
+      action: light.turn_on
+    - delay:
+        hours: 3
+        minutes: 0
+        seconds: 0
+        milliseconds: 0
+    - metadata: {}
+      data:
+        transition: 30
+        brightness_pct: 25
+      target:
+        label_id: outdoor_lighting
+        entity_id:
+        - light.front_porch_lights
+        - light.patio_lights
+        - light.side_door
+      action: light.turn_on
+    - delay:
+        hours: 2
+        minutes: 0
+        seconds: 0
+        milliseconds: 0
+    - metadata: {}
+      data:
+        transition: 30
+        brightness_pct: 10
+      target:
+        label_id: outdoor_lighting
+        entity_id:
+        - light.front_porch_lights
+        - light.side_door
+        - light.patio_lights
+      action: light.turn_on
+    - wait_for_trigger:
+      - trigger: time
+        at: 08:00:00
+        weekday:
+        - sun
+        - mon
+        - tue
+        - wed
+        - thu
+        - fri
+        - sat
+  mode: single
+- id: '1719113684441'
+  alias: Good Morning from the Echo Pop
+  description: 'Good Morning
+
+    Date
+
+    Weather
+
+    Flash Briefing'
+  triggers:
+  - device_id: e5813bc6485842c00ca03b2cf6c00966
+    domain: alarm_control_panel
+    entity_id: 8253f51d52e5e12fd7c119d5e07acdb0
+    type: disarmed
+    trigger: device
+    enabled: false
+  - type: turned_on
+    device_id: 16a86570a7c3dbb8f60fec37b9a0ff5a
+    entity_id: 70f2061ea307e2ad531b0c2aa133b3c2
+    domain: switch
+    trigger: device
+  conditions:
+  - condition: time
+    after: 00:00:00
+    before: '12:00:00'
+    weekday:
+    - sun
+    - mon
+    - tue
+    - wed
+    - thu
+    - fri
+    - sat
+    enabled: true
+  actions:
+  - metadata: {}
+    data:
+      rgb_color:
+      - 4
+      - 51
+      - 255
+    target:
+      device_id: c76c6cffcaf80c37fcd3bebf05fbf415
+    action: light.turn_on
+  - action: alexa_devices.send_text_command
+    metadata: {}
+    data:
+      device_id: bc3e375b4fb3f5388ecf869023c15683
+      text_command: Good Morning
+  - action: alexa_devices.send_text_command
+    metadata: {}
+    data:
+      device_id: bc3e375b4fb3f5388ecf869023c15683
+      text_command: Date
+  - action: alexa_devices.send_text_command
+    metadata: {}
+    data:
+      device_id: bc3e375b4fb3f5388ecf869023c15683
+      text_command: Weather
+  - action: alexa_devices.send_text_command
+    metadata: {}
+    data:
+      device_id: bc3e375b4fb3f5388ecf869023c15683
+      text_command: Flash Briefing
+  mode: single
+- id: '1719208343855'
+  alias: Alarm Set Notifcation
+  description: Alarm at 1030 if all doors are closed
+  triggers:
+  - at: '22:30:00'
+    trigger: time
+  conditions:
+  - condition: device
+    device_id: e5813bc6485842c00ca03b2cf6c00966
+    domain: alarm_control_panel
+    entity_id: 8253f51d52e5e12fd7c119d5e07acdb0
+    type: is_disarmed
+    enabled: false
+  - type: is_not_open
+    condition: device
+    device_id: d2d6880962f79b7b7ee6039cb1753972
+    entity_id: 82615ec91fd16661ed7967e0d0c77663
+    domain: binary_sensor
+  - type: is_not_open
+    condition: device
+    device_id: 3c4971d9f5921dbeace55a5f53938c7e
+    entity_id: b7d093544afb5903053e55f2a09bcfef
+    domain: binary_sensor
+  - type: is_not_open
+    condition: device
+    device_id: 975006442ad131d911af40ab88c9d19e
+    entity_id: bbbdfa9d445aaa06637c099d58ba46c4
+    domain: binary_sensor
+  actions:
+  - action: alexa_devices.send_sound
+    metadata: {}
+    data:
+      sound: clock_01
+      device_id: bc3e375b4fb3f5388ecf869023c15683
+  - metadata: {}
+    data:
+      rgb_color:
+      - 255
+      - 251
+      - 0
+    target:
+      device_id: c76c6cffcaf80c37fcd3bebf05fbf415
+    action: light.turn_on
+  - delay:
+      hours: 0
+      minutes: 0
+      seconds: 10
+      milliseconds: 0
+    enabled: true
+  - action: alexa_devices.send_text_command
+    metadata: {}
+    data:
+      device_id: bc3e375b4fb3f5388ecf869023c15683
+      text_command: Alarm Routine
+  mode: single
+- id: '1719695267596'
+  alias: Hallway Motion Light
+  description: ''
+  triggers:
+  - type: motion
+    device_id: b3fe534a0ec8e0a44f7e5248ceb38d83
+    entity_id: bb90a147fb2ed2c5c2054125e3d42c24
+    domain: binary_sensor
+    trigger: device
+  conditions: []
+  actions:
+  - if:
+    - condition: time
+      after: '22:00:00'
+      before: 04:00:00
+    then:
+    - metadata: {}
+      data:
+        brightness_pct: 25
+      target:
+        area_id: hallway
+      action: light.turn_on
+    else:
+    - metadata: {}
+      data:
+        brightness_pct: 75
+        profile: Normal
+      target:
+        area_id: hallway
+      action: light.turn_on
+  - wait_for_trigger:
+    - type: no_motion
+      device_id: b3fe534a0ec8e0a44f7e5248ceb38d83
+      entity_id: bb90a147fb2ed2c5c2054125e3d42c24
+      domain: binary_sensor
+      trigger: device
+  - if:
+    - condition: time
+      before: 06:00:00
+      after: '22:00:00'
+    then:
+    - metadata: {}
+      data:
+        profile: 'Night '
+        brightness_pct: 10
+      target:
+        area_id: hallway
+        device_id:
+        - c76c6cffcaf80c37fcd3bebf05fbf415
+        - 30716ea3a3f187cd235862e8b63974a6
+      action: light.turn_on
+    else:
+    - metadata: {}
+      data:
+        brightness_pct: 50
+      target:
+        area_id: hallway
+      action: light.turn_on
+  mode: single
+- id: '1719703478696'
+  alias: Front Door Notification
+  description: ''
+  trigger:
+  - type: opened
+    platform: device
+    device_id: 3c4971d9f5921dbeace55a5f53938c7e
+    entity_id: b7d093544afb5903053e55f2a09bcfef
+    domain: binary_sensor
+  condition: []
+  action:
+  - service: light.turn_on
+    metadata: {}
+    data:
+      rgb_color:
+      - 0
+      - 249
+      - 0
+    target:
+      device_id: c76c6cffcaf80c37fcd3bebf05fbf415
+  - wait_for_trigger:
+    - type: not_opened
+      platform: device
+      device_id: 3c4971d9f5921dbeace55a5f53938c7e
+      entity_id: b7d093544afb5903053e55f2a09bcfef
+      domain: binary_sensor
+  - condition: and
+    conditions:
+    - type: is_not_open
+      condition: device
+      device_id: d2d6880962f79b7b7ee6039cb1753972
+      entity_id: 82615ec91fd16661ed7967e0d0c77663
+      domain: binary_sensor
+    - type: is_not_open
+      condition: device
+      device_id: 975006442ad131d911af40ab88c9d19e
+      entity_id: bbbdfa9d445aaa06637c099d58ba46c4
+      domain: binary_sensor
+  - service: light.turn_on
+    metadata: {}
+    data:
+      rgb_color:
+      - 4
+      - 51
+      - 255
+    target:
+      device_id: c76c6cffcaf80c37fcd3bebf05fbf415
+  mode: single
+- id: '1719709046690'
+  alias: Side Door Notification
+  description: ''
+  trigger:
+  - type: opened
+    platform: device
+    device_id: d2d6880962f79b7b7ee6039cb1753972
+    entity_id: 82615ec91fd16661ed7967e0d0c77663
+    domain: binary_sensor
+  condition: []
+  action:
+  - service: light.turn_on
+    metadata: {}
+    data:
+      rgb_color:
+      - 0
+      - 249
+      - 0
+    target:
+      device_id: c76c6cffcaf80c37fcd3bebf05fbf415
+  - wait_for_trigger:
+    - type: not_opened
+      platform: device
+      device_id: d2d6880962f79b7b7ee6039cb1753972
+      entity_id: 82615ec91fd16661ed7967e0d0c77663
+      domain: binary_sensor
+  - condition: and
+    conditions:
+    - type: is_not_open
+      condition: device
+      device_id: 3c4971d9f5921dbeace55a5f53938c7e
+      entity_id: b7d093544afb5903053e55f2a09bcfef
+      domain: binary_sensor
+    - type: is_not_open
+      condition: device
+      device_id: 975006442ad131d911af40ab88c9d19e
+      entity_id: bbbdfa9d445aaa06637c099d58ba46c4
+      domain: binary_sensor
+  - service: light.turn_on
+    metadata: {}
+    data:
+      rgb_color:
+      - 4
+      - 51
+      - 255
+    target:
+      device_id: c76c6cffcaf80c37fcd3bebf05fbf415
+  mode: single
+- id: '1719709111141'
+  alias: Patio Door Notification
+  description: ''
+  trigger:
+  - type: opened
+    platform: device
+    device_id: 975006442ad131d911af40ab88c9d19e
+    entity_id: bbbdfa9d445aaa06637c099d58ba46c4
+    domain: binary_sensor
+  condition: []
+  action:
+  - service: light.turn_on
+    metadata: {}
+    data:
+      rgb_color:
+      - 0
+      - 249
+      - 0
+    target:
+      device_id: c76c6cffcaf80c37fcd3bebf05fbf415
+  - wait_for_trigger:
+    - type: not_opened
+      platform: device
+      device_id: 975006442ad131d911af40ab88c9d19e
+      entity_id: bbbdfa9d445aaa06637c099d58ba46c4
+      domain: binary_sensor
+  - service: light.turn_on
+    metadata: {}
+    data:
+      rgb_color:
+      - 4
+      - 51
+      - 255
+    target:
+      device_id: c76c6cffcaf80c37fcd3bebf05fbf415
+  - condition: and
+    conditions:
+    - type: is_not_open
+      condition: device
+      device_id: d2d6880962f79b7b7ee6039cb1753972
+      entity_id: 82615ec91fd16661ed7967e0d0c77663
+      domain: binary_sensor
+    - type: is_not_open
+      condition: device
+      device_id: 3c4971d9f5921dbeace55a5f53938c7e
+      entity_id: b7d093544afb5903053e55f2a09bcfef
+      domain: binary_sensor
+  mode: single
+- id: '1719753748778'
+  alias: Turn off Outdoor Lights
+  description: ''
+  trigger:
+  - platform: time
+    at: 02:00:00
+  - platform: sun
+    event: sunrise
+    offset: 0
+  condition: []
+  action:
+  - service: light.turn_off
+    metadata: {}
+    data: {}
+    target:
+      label_id: outdoor_lighting
+  mode: single
+- id: '1719753957667'
+  alias: Alarm Trigger Lights
+  description: ''
+  triggers:
+  - device_id: e5813bc6485842c00ca03b2cf6c00966
+    domain: alarm_control_panel
+    entity_id: 8253f51d52e5e12fd7c119d5e07acdb0
+    type: triggered
+    trigger: device
+  conditions: []
+  actions:
+  - metadata: {}
+    data:
+      rgb_color:
+      - 255
+      - 38
+      - 0
+      brightness_pct: 100
+    target:
+      label_id:
+      - intieror_lights
+      - outdoor_lighting
+      area_id:
+      - hallway
+      - kitchen
+      - living_room
+    action: light.turn_on
+    enabled: true
+  - action: light.turn_on
+    metadata: {}
+    target:
+      entity_id: light.blissember_plug_in
+    data:
+      rgb_color:
+      - 92
+      - 7
+      - 0
+  - delay:
+      hours: 0
+      minutes: 0
+      seconds: 1
+      milliseconds: 0
+  - action: light.turn_on
+    metadata: {}
+    target:
+      entity_id: light.blissember_plug_in
+    data:
+      rgb_color:
+      - 255
+      - 38
+      - 0
+  - delay:
+      hours: 0
+      minutes: 0
+      seconds: 1
+      milliseconds: 0
+  - action: light.turn_on
+    metadata: {}
+    target:
+      entity_id: light.blissember_plug_in
+    data:
+      rgb_color:
+      - 255
+      - 255
+      - 255
+  - delay:
+      hours: 0
+      minutes: 0
+      seconds: 1
+      milliseconds: 0
+  - repeat:
+      until:
+      - condition: device
+        device_id: e5813bc6485842c00ca03b2cf6c00966
+        domain: alarm_control_panel
+        entity_id: 8253f51d52e5e12fd7c119d5e07acdb0
+        type: is_disarmed
+      sequence:
+      - action: light.turn_on
+        metadata: {}
+        target:
+          entity_id: light.blissember_plug_in
+        data:
+          rgb_color:
+          - 0
+          - 249
+          - 0
+  mode: single
+- id: '1719764390243'
+  alias: Alarm Disarm Lights
+  description: ''
+  triggers:
+  - device_id: e5813bc6485842c00ca03b2cf6c00966
+    domain: alarm_control_panel
+    entity_id: 8253f51d52e5e12fd7c119d5e07acdb0
+    type: disarmed
+    trigger: device
+  conditions: []
+  actions:
+  - metadata: {}
+    data:
+      kelvin: 2704
+    target:
+      area_id:
+      - hallway
+      - kitchen
+      - living_room
+      - bedroom
+    action: light.turn_on
+  - metadata: {}
+    data:
+      rgb_color:
+      - 0
+      - 249
+      - 0
+    target:
+      device_id: c76c6cffcaf80c37fcd3bebf05fbf415
+    enabled: true
+    action: light.turn_on
+  - action: light.turn_on
+    metadata: {}
+    target:
+      label_id: outdoor_lighting
+    data:
+      color_temp_kelvin: 6500
+  - action: alexa_devices.send_sound
+    metadata: {}
+    data:
+      sound: med_ui_success_generic_1-1
+      device_id: bc3e375b4fb3f5388ecf869023c15683
+  mode: single
+- id: '1719788666336'
+  alias: Warning
+  description: Yellow
+  triggers:
+  - trigger: calendar
+    entity_id: calendar.family_calendar
+    event: start
+    offset: 0:0:0
+  - trigger: time
+    at: '22:30:00'
+    weekday:
+    - sun
+    - mon
+    - tue
+    - wed
+    - thu
+    - fri
+    - sat
+  conditions: []
+  actions:
+  - repeat:
+      while:
+      - type: is_motion
+        condition: device
+        device_id: b3fe534a0ec8e0a44f7e5248ceb38d83
+        entity_id: bb90a147fb2ed2c5c2054125e3d42c24
+        domain: binary_sensor
+      sequence:
+      - metadata: {}
+        data:
+          rgb_color:
+          - 255
+          - 251
+          - 0
+        target:
+          device_id: c76c6cffcaf80c37fcd3bebf05fbf415
+        action: light.turn_on
+      - delay:
+          hours: 0
+          minutes: 0
+          seconds: 2
+          milliseconds: 0
+      - metadata: {}
+        data:
+          rgb_color:
+          - 255
+          - 255
+          - 255
+        target:
+          device_id: c76c6cffcaf80c37fcd3bebf05fbf415
+        action: light.turn_on
+      - delay:
+          hours: 0
+          minutes: 0
+          seconds: 2
+          milliseconds: 0
+      - metadata: {}
+        data:
+          rgb_color:
+          - 255
+          - 147
+          - 0
+        target:
+          device_id: c76c6cffcaf80c37fcd3bebf05fbf415
+        action: light.turn_on
+      - delay:
+          hours: 0
+          minutes: 0
+          seconds: 2
+          milliseconds: 0
+      - metadata: {}
+        data:
+          rgb_color:
+          - 255
+          - 255
+          - 255
+        target:
+          device_id: c76c6cffcaf80c37fcd3bebf05fbf415
+        action: light.turn_on
+  mode: single
+- id: '1719796047620'
+  alias: Dim Hallway @ 9
+  description: ''
+  triggers:
+  - at: '21:00:00'
+    trigger: time
+  conditions: []
+  actions:
+  - metadata: {}
+    data:
+      brightness_pct: 25
+      transition: 30
+    target:
+      device_id: 30716ea3a3f187cd235862e8b63974a6
+    action: light.turn_on
+  - delay:
+      hours: 3
+      minutes: 0
+      seconds: 0
+      milliseconds: 0
+  - metadata: {}
+    data:
+      transition: 30
+      brightness_pct: 10
+    target:
+      device_id: 30716ea3a3f187cd235862e8b63974a6
+    action: light.turn_on
+  mode: single
+- id: '1719880965428'
+  alias: Weather Alert
+  description: ''
+  triggers:
+  - entity_id:
+    - weather.kgtr
+    attribute: attribution
+    above: 0
+    trigger: numeric_state
+  conditions: []
+  actions:
+  - metadata: {}
+    data:
+      rgb_color:
+      - 248
+      - 250
+      - 219
+    target:
+      device_id: c76c6cffcaf80c37fcd3bebf05fbf415
+    action: light.turn_on
+  - action: alexa_devices.send_text_command
+    metadata: {}
+    data:
+      device_id: bc3e375b4fb3f5388ecf869023c15683
+      text_command: Weather
+  mode: single
+- id: '1719942998174'
+  alias: Alarm Phone Notification
+  description: ''
+  triggers:
+  - device_id: e5813bc6485842c00ca03b2cf6c00966
+    domain: alarm_control_panel
+    entity_id: 8253f51d52e5e12fd7c119d5e07acdb0
+    type: triggered
+    trigger: device
+  conditions: []
+  actions:
+  - action: notify.mobile_app_chris_sm_s166v
+    data:
+      title: Alarm
+      message: Alarm has been triggered
+  - action: notify.mobile_app_myas_iphone
+    data:
+      title: Alarm
+      message: Alarm has been triggered
+  mode: single
+- id: '1720535491087'
+  alias: Driveway Phone Notification
+  description: ''
+  triggers:
+  - type: motion
+    device_id: fa616288524be9ff0e847fcbe9f708ea
+    entity_id: 9b950fa598826d6d2bdeb1331c6476fa
+    domain: binary_sensor
+    trigger: device
+  - type: value
+    device_id: 73c3fd9a4a936f7905b8ab26fdf582fa
+    entity_id: c3da7e32ce1d50387c3f3018af71a512
+    domain: sensor
+    trigger: device
+    above: 1
+  conditions: []
+  actions:
+  - action: notify.persistent_notification
+    metadata: {}
+    data:
+      title: Motion Detected
+      message: Motion Outside or In Driveway
+  mode: single
+- id: '1720720191939'
+  alias: Temp Light
+  description: ''
+  triggers:
+  - type: temperature
+    device_id: 94e757bc1994fb74f21402984a60eb47
+    entity_id: c3e6347ef1983f294b1762abc2f6ef4b
+    domain: sensor
+    above: 32
+    below: 68
+    trigger: device
+  conditions: []
+  actions:
+  - metadata: {}
+    data:
+      rgb_color:
+      - 0
+      - 253
+      - 255
+    target:
+      device_id: c76c6cffcaf80c37fcd3bebf05fbf415
+    action: light.turn_on
+  - if:
+    - type: is_temperature
+      condition: device
+      device_id: 94e757bc1994fb74f21402984a60eb47
+      entity_id: c3e6347ef1983f294b1762abc2f6ef4b
+      domain: sensor
+      above: 68
+      below: 72
+    then:
+    - metadata: {}
+      data:
+        rgb_color:
+        - 202
+        - 240
+        - 254
+      target:
+        device_id: c76c6cffcaf80c37fcd3bebf05fbf415
+      action: light.turn_on
+  - if:
+    - type: is_temperature
+      condition: device
+      device_id: 94e757bc1994fb74f21402984a60eb47
+      entity_id: c3e6347ef1983f294b1762abc2f6ef4b
+      domain: sensor
+      above: 72
+      below: 80
+    then:
+    - metadata: {}
+      data:
+        rgb_color:
+        - 255
+        - 106
+        - 0
+      target:
+        device_id: c76c6cffcaf80c37fcd3bebf05fbf415
+      action: light.turn_on
+  - if:
+    - type: is_temperature
+      condition: device
+      device_id: 94e757bc1994fb74f21402984a60eb47
+      entity_id: c3e6347ef1983f294b1762abc2f6ef4b
+      domain: sensor
+      above: 80
+      below: 90
+    then:
+    - metadata: {}
+      data:
+        rgb_color:
+        - 255
+        - 170
+        - 0
+      target:
+        device_id: c76c6cffcaf80c37fcd3bebf05fbf415
+      action: light.turn_on
+  - if:
+    - type: is_temperature
+      condition: device
+      device_id: 94e757bc1994fb74f21402984a60eb47
+      entity_id: c3e6347ef1983f294b1762abc2f6ef4b
+      domain: sensor
+      above: 90
+      below: 130
+    then:
+    - metadata: {}
+      data:
+        rgb_color:
+        - 254
+        - 199
+        - 0
+      target:
+        device_id: c76c6cffcaf80c37fcd3bebf05fbf415
+      action: light.turn_on
+  mode: single
+- id: '1727534049406'
+  alias: No Hallway Motion
+  description: ''
+  triggers:
+  - type: no_motion
+    device_id: b3fe534a0ec8e0a44f7e5248ceb38d83
+    entity_id: bb90a147fb2ed2c5c2054125e3d42c24
+    domain: binary_sensor
+    for:
+      hours: 0
+      minutes: 30
+      seconds: 0
+    trigger: device
+  conditions: []
+  actions:
+  - metadata: {}
+    data:
+      brightness_pct: 10
+      transition: 30
+    target:
+      device_id: 30716ea3a3f187cd235862e8b63974a6
+    action: light.turn_on
+  mode: single
+- id: '1727568238298'
+  alias: Temp Light On The Hour
+  description: ''
+  triggers:
+  - trigger: time_pattern
+    hours: /1
+  conditions: []
+  actions:
+  - action: automation.turn_on
+    metadata: {}
+    data: {}
+    target:
+      entity_id: automation.temp_light
+  mode: single
+- id: '1727568409797'
+  alias: Alarm Armed Light
+  description: ''
+  triggers:
+  - device_id: e5813bc6485842c00ca03b2cf6c00966
+    domain: alarm_control_panel
+    entity_id: 8253f51d52e5e12fd7c119d5e07acdb0
+    type: armed_home
+    trigger: device
+  - device_id: e5813bc6485842c00ca03b2cf6c00966
+    domain: alarm_control_panel
+    entity_id: 8253f51d52e5e12fd7c119d5e07acdb0
+    type: armed_away
+    trigger: device
+  conditions: []
+  actions:
+  - action: light.turn_on
+    metadata: {}
+    data:
+      rgb_color:
+      - 255
+      - 0
+      - 0
+    target:
+      device_id: c76c6cffcaf80c37fcd3bebf05fbf415
+  mode: single
+- id: '1727591320506'
+  alias: Annke DVR Motion Detection
+  description: Turn on lights and send notification when Annke DVR detects motion
+  triggers:
+  - trigger: state
+    entity_id: sensor.imap_chrisfloydhomeassistant_gmail_com
+    attribute: subject
+  conditions:
+  - condition: template
+    value_template: "{{ 'Motion Detected' in state_attr('sensor.imap_chrisfloydhomeassistant_gmail_com', 'subject') }}"
+  actions:
+  - action: notify.mobile_app_chris_sm_s166v
+    metadata: {}
+    data:
+      title: "Annke Camera Alert"
+      message: "{{ state_attr('sensor.imap_chrisfloydhomeassistant_gmail_com', 'subject') }}"
+  - action: notify.mobile_app_myas_iphone
+    metadata: {}
+    data:
+      title: "Annke Camera Alert"
+      message: "{{ state_attr('sensor.imap_chrisfloydhomeassistant_gmail_com', 'subject') }}"
+  - action: light.turn_on
+    metadata: {}
+    data:
+      rgb_color:
+      - 148
+      - 33
+      - 146
+    target:
+      device_id: c76c6cffcaf80c37fcd3bebf05fbf415
+  - delay:
+      hours: 0
+      minutes: 0
+      seconds: 30
+      milliseconds: 0
+  - action: light.turn_on
+    metadata: {}
+    target:
+      device_id: c76c6cffcaf80c37fcd3bebf05fbf415
+    data:
+      rgb_color:
+      - 46
+      - 7
+      - 62
+  mode: single
+- id: '1727592729944'
+  alias: Annke DVR Motion Outside
+  description: Send Alexa notification for Annke DVR motion
+  triggers:
+  - trigger: state
+    entity_id: sensor.imap_chrisfloydhomeassistant_gmail_com
+    attribute: subject
+    for:
+      hours: 0
+      minutes: 0
+      seconds: 5
+  conditions:
+  - condition: template
+    value_template: "{{ 'Motion Detected' in state_attr('sensor.imap_chrisfloydhomeassistant_gmail_com', 'subject') }}"
+  actions:
+  - action: notify.send_message
+    metadata: {}
+    target:
+      device_id: bc3e375b4fb3f5388ecf869023c15683
+    data:
+      message: "{{ state_attr('sensor.imap_chrisfloydhomeassistant_gmail_com', 'subject') }}"
+  mode: single
+- id: '1727592729943'
+  alias: Lamps off @ midnight
+  description: ''
+  triggers:
+  - at: 00:00:00
+    trigger: time
+  - type: turned_off
+    device_id: ffc9f6f6380add7cb074ec6da31ff68e
+    entity_id: 1dcd9a141950c00344ab8de19d53f705
+    domain: binary_sensor
+    trigger: device
+  - type: turned_off
+    device_id: e37efa76992517134b585210b6ebaea8
+    entity_id: 5ec54c74fd4eafdca285e2541109a6f3
+    domain: binary_sensor
+    trigger: device
+  - type: turned_off
+    device_id: 335955839372fd15c39e071816817b5e
+    entity_id: a073cab3c4783a0627f70bb982e98773
+    domain: binary_sensor
+    trigger: device
+  conditions:
+  - condition: device
+    type: is_on
+    device_id: dc4cb4fb5544d76ef38aa735f05cbb30
+    entity_id: d0213a30f214ba2f157f16aea7e1a68b
+    domain: switch
+  - condition: device
+    type: is_on
+    device_id: 4e09efd4405e71f6799373562b923a01
+    entity_id: 121182c3e741e35034d8cc2a661276ed
+    domain: light
+  actions:
+  - type: turn_off
+    device_id: dc4cb4fb5544d76ef38aa735f05cbb30
+    entity_id: d0213a30f214ba2f157f16aea7e1a68b
+    domain: switch
+  - type: turn_off
+    device_id: 4e09efd4405e71f6799373562b923a01
+    entity_id: 121182c3e741e35034d8cc2a661276ed
+    domain: light
+  mode: single
+- id: '1728770593966'
+  alias: Outdoor Light Switch
+  description: ''
+  triggers:
+  - trigger: state
+    entity_id:
+    - input_button.lights
+  conditions: []
+  actions:
+  - action: light.toggle
+    metadata: {}
+    data: {}
+    target:
+      label_id: outdoor_lighting
+  mode: single
+- id: '1728771982046'
+  alias: Trash Notification
+  description: ''
+  triggers:
+  - trigger: time
+    at: 06:00:00
+    weekday:
+    - wed
+  conditions: []
+  actions:
+  - action: notify.mobile_app_chris_sm_s166v
+    metadata: {}
+    data:
+      message: Don't forget to take the trash out!
+      title: Today is TRASH DAY
+  - action: notify.send_message
+    metadata: {}
+    target:
+      device_id: bc3e375b4fb3f5388ecf869023c15683
+    data:
+      message: Good Morning, It's Wednesday! Today is Trash Day!
+  - repeat:
+      until: []
+      sequence:
+      - action: input_button.press
+        metadata: {}
+        target:
+          entity_id: input_button.trash_button
+        data: {}
+  mode: single
+- id: '1729123454368'
+  alias: Halloween Lights
+  description: Halloween Lights
+  triggers:
+  - trigger: calendar
+    entity_id: calendar.family_calendar
+    event: start
+    offset: 0:0:0
+  conditions:
+  - condition: state
+    entity_id: calendar.family_calendar
+    attribute: description
+    state: Halloween
+  actions:
+  - action: scene.turn_on
+    metadata: {}
+    target:
+      entity_id: scene.halloween
+  mode: single
+- id: '1768102408254'
+  alias: Front Room Motion 1
+  description: ''
+  triggers:
+  - type: motion
+    device_id: 16c350097555b34cb7ecbdd0f5eb918b
+    entity_id: 3be8989d5ebfad975d5707c3d747a3c3
+    domain: binary_sensor
+    trigger: device
+  conditions:
+  - condition: sun
+    after: sunset
+    enabled: false
+  actions:
+  - type: turn_on
+    device_id: dc4cb4fb5544d76ef38aa735f05cbb30
+    entity_id: d0213a30f214ba2f157f16aea7e1a68b
+    domain: switch
+  - wait_for_trigger:
+    - type: no_motion
+      device_id: 16c350097555b34cb7ecbdd0f5eb918b
+      entity_id: 3be8989d5ebfad975d5707c3d747a3c3
+      domain: binary_sensor
+      trigger: device
+      for:
+        hours: 0
+        minutes: 1
+        seconds: 0
+  - type: turn_off
+    device_id: dc4cb4fb5544d76ef38aa735f05cbb30
+    entity_id: d0213a30f214ba2f157f16aea7e1a68b
+    domain: switch
+  mode: single
+- id: '1768104255901'
+  alias: Wax Timer
+  description: ''
+  triggers:
+  - type: turned_on
+    device_id: 58337c155a00560d56d039411f828a37
+    entity_id: b3082b96539e0f6eb9b6166b722fed1b
+    domain: switch
+    trigger: device
+  - type: turned_on
+    device_id: c298e65d082d0475bf5d0a8c21f27b72
+    entity_id: 4c1e7e902053056787eac232269f3f98
+    domain: switch
+    trigger: device
+  conditions: []
+  actions:
+  - delay:
+      hours: 3
+      minutes: 0
+      seconds: 0
+      milliseconds: 0
+  - type: turn_off
+    device_id: 58337c155a00560d56d039411f828a37
+    entity_id: b3082b96539e0f6eb9b6166b722fed1b
+    domain: switch
+  - type: turn_off
+    device_id: c298e65d082d0475bf5d0a8c21f27b72
+    entity_id: 4c1e7e902053056787eac232269f3f98
+    domain: switch
+  mode: single
+- id: '1768110030412'
+  alias: Bedroom Lights On At Sunrise
+  description: ''
+  triggers:
+  - trigger: sun
+    event: sunrise
+    offset: 0
+  conditions: []
+  actions:
+  - action: light.turn_on
+    metadata: {}
+    target:
+      entity_id:
+      - light.bedroom_lamps
+      - light.chris_lamp
+      - light.bedroom_mood
+    data:
+      brightness_pct: 100
+      brightness_step_pct: 25
+      transition: 10
+  - delay:
+      hours: 3
+      minutes: 0
+      seconds: 0
+      milliseconds: 0
+  - action: light.turn_off
+    metadata: {}
+    target:
+      entity_id:
+      - light.bedroom_lamps
+      - light.chris_lamp
+      - light.bedroom_mood
+    data:
+      transition: 10
+  mode: single
+- id: '1768110741559'
+  alias: Bedroom Lamps Off at Midnight
+  description: ''
+  triggers:
+  - trigger: time
+    at: 00:00:00
+  conditions:
+  - condition: state
+    entity_id: light.bedroom_lamps
+    state:
+    - 'on'
+  actions:
+  - action: light.turn_off
+    metadata: {}
+    target:
+      entity_id: light.bedroom_lamps
+    data: {}
+  mode: single
+- id: '1768142513611'
+  alias: Coffee Maker Auto Off
+  description: ''
+  triggers:
+  - type: turned_on
+    device_id: 16a86570a7c3dbb8f60fec37b9a0ff5a
+    entity_id: 70f2061ea307e2ad531b0c2aa133b3c2
+    domain: switch
+    trigger: device
+  conditions: []
+  actions:
+  - delay:
+      hours: 3
+      minutes: 0
+      seconds: 0
+      milliseconds: 0
+  - type: turn_off
+    device_id: 16a86570a7c3dbb8f60fec37b9a0ff5a
+    entity_id: 70f2061ea307e2ad531b0c2aa133b3c2
+    domain: switch
+  mode: single
+- id: '1768147032405'
+  alias: Morning Coffee
+  description: ''
+  triggers:
+  - trigger: time
+    at: 05:00:00
+    weekday:
+    - mon
+    - tue
+    - wed
+    - thu
+    - fri
+  conditions:
+  - condition: sun
+    before: sunrise
+    before_offset: -01:15:00
+  - condition: not
+    conditions:
+    - condition: device
+      type: is_off
+      device_id: 16a86570a7c3dbb8f60fec37b9a0ff5a
+      entity_id: 70f2061ea307e2ad531b0c2aa133b3c2
+      domain: switch
+  actions:
+  - type: turn_on
+    device_id: 16a86570a7c3dbb8f60fec37b9a0ff5a
+    entity_id: 70f2061ea307e2ad531b0c2aa133b3c2
+    domain: switch
+  mode: single
+- id: '1768158925429'
+  alias: Driveway Motion
+  description: ''
+  triggers:
+  - type: motion
+    device_id: fa616288524be9ff0e847fcbe9f708ea
+    entity_id: 9b950fa598826d6d2bdeb1331c6476fa
+    domain: binary_sensor
+    trigger: device
+  conditions: []
+  actions:
+  - action: notify.send_message
+    metadata: {}
+    target:
+      device_id: bc3e375b4fb3f5388ecf869023c15683
+    data:
+      message: Motion Detected in the Driveway
+  - action: light.turn_on
+    metadata: {}
+    data:
+      rgb_color:
+      - 185
+      - 45
+      - 93
+    target:
+      device_id: c76c6cffcaf80c37fcd3bebf05fbf415
+  - delay:
+      hours: 0
+      minutes: 0
+      seconds: 30
+      milliseconds: 0
+  - action: light.turn_on
+    metadata: {}
+    target:
+      device_id: c76c6cffcaf80c37fcd3bebf05fbf415
+    data: {}
+  - if:
+    - condition: sun
+      before: sunrise
+      after: sunset
+    - condition: device
+      type: is_off
+      device_id: 4e09efd4405e71f6799373562b923a01
+      entity_id: 121182c3e741e35034d8cc2a661276ed
+      domain: light
+    then:
+    - action: light.turn_on
+      metadata: {}
+      target:
+        entity_id: light.living_room_mood
+        device_id: dc4cb4fb5544d76ef38aa735f05cbb30
+      data: {}
+    - delay:
+        hours: 0
+        minutes: 1
+        seconds: 0
+        milliseconds: 0
+    - action: light.turn_off
+      metadata: {}
+      target:
+        entity_id: light.living_room_mood
+        device_id: dc4cb4fb5544d76ef38aa735f05cbb30
+      data: {}
+    else:
+    - action: alexa_devices.send_sound
+      metadata: {}
+      data:
+        sound: air_horn_03
+        device_id: bc3e375b4fb3f5388ecf869023c15683
+  mode: single
+- id: '1768264143920'
+  alias: Alexa Driveway Motion chime
+  description: ''
+  triggers:
+  - type: motion
+    device_id: fa616288524be9ff0e847fcbe9f708ea
+    entity_id: 9b950fa598826d6d2bdeb1331c6476fa
+    domain: binary_sensor
+    trigger: device
+  conditions: []
+  actions:
+  - action: alexa_devices.send_sound
+    metadata: {}
+    data:
+      sound: amzn_sfx_doorbell_chime_02
+      device_id: bc3e375b4fb3f5388ecf869023c15683
+  mode: single
+- id: '1768310180454'
+  alias: Camera Re-Boot
+  description: ''
+  triggers:
+  - trigger: time_pattern
+    hours: /23
+  conditions: []
+  actions:
+  - type: turn_off
+    device_id: 4c9815780a9bc116ef3490c4acb60680
+    entity_id: 1efecf3d70d6c67339a34ea9dcd7d5e9
+    domain: switch
+  - delay:
+      hours: 0
+      minutes: 0
+      seconds: 1
+      milliseconds: 0
+  - type: turn_on
+    device_id: 4c9815780a9bc116ef3490c4acb60680
+    entity_id: 1efecf3d70d6c67339a34ea9dcd7d5e9
+    domain: switch
+  mode: single
+- id: '1768534746928'
+  alias: Side Door Light/ Driveway Trigger
+  description: ''
+  triggers:
+  - trigger: sun
+    event: sunset
+  conditions:
+  - type: is_motion
+    condition: device
+    device_id: fa616288524be9ff0e847fcbe9f708ea
+    entity_id: 9b950fa598826d6d2bdeb1331c6476fa
+    domain: binary_sensor
+  actions:
+  - action: light.turn_on
+    metadata: {}
+    target:
+      entity_id: light.side_door
+    data:
+      brightness_pct: 75
+  - delay:
+      hours: 0
+      minutes: 15
+      seconds: 0
+      milliseconds: 0
+  - action: light.turn_on
+    metadata: {}
+    target:
+      entity_id: light.side_door
+    data:
+      brightness_pct: 1
+  - if:
+    - type: is_no_motion
+      condition: device
+      device_id: fa616288524be9ff0e847fcbe9f708ea
+      entity_id: 9b950fa598826d6d2bdeb1331c6476fa
+      domain: binary_sensor
+    then:
+    - action: light.turn_on
+      metadata: {}
+      target:
+        entity_id: light.side_door
+      data:
+        brightness_pct: 1
+  mode: single
