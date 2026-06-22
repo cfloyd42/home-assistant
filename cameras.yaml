@@ -1,0 +1,5 @@
+- platform: generic
+  name: Driveway Camera
+  stream_source: rtsp://Driveway:mh25yDq-K@192.168.1.100:554/channel=0_stream=0&onvif=0.sdp
+  still_image_url: http://192.168.1.100/snapshot.jpg
+  verify_ssl: false
